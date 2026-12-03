@@ -2,29 +2,29 @@ from utils import *
 from plotnine import *
 import pandas as pd
 
-exps = [100, 200, 500, 1000, 10000, 20000, 50000, 100000]
-types = ["ECOLI", "SENTERICA", "HUMANGUT"]
-value = "2a_computed_distances"
+exps = [100, 1000, 10000, 20000, 50000, 100000]
+indexes = ["ecoli", "senterica", "humangut"]
+value_name = "2a_computed_distances"
 
-ddf = {"exps": [], "types": [], value : [] }
+ddf = {"exps": [], "types": [], value_name : [] }
 
 
 for exp in exps:
-    for type in types:
+    for index in indexes:
         s = []
-        for x in [0,1,2,3,4,5,6,"ref"]:
-            d = get_dict_from_json(f"./metrics/subsample/metrics_{type}_{exp}_{x}.json")
-            s.append(d[value])
+        for i in range(5):
+            d = get_dict_from_json(f"{EXP_DIR}/metrics/subsample/metrics_{index}_{exp}_ref_{i}.json")
+            s.append(d[value_name])
 
         ddf["exps"].append(exp)
-        ddf["types"].append(type)
-        ddf[value].append(sum(s)/len(s))
+        ddf["types"].append(index.upper())
+        ddf[value_name].append(sum(s)/len(s))
 
 # Sample data
 df = pd.DataFrame({
     "category": ddf["exps"],
     "group":    ddf["types"],
-    "value":    ddf[value]
+    "value":    ddf[value_name]
 })
 
 
@@ -45,12 +45,12 @@ plot = (
     #     color="black"
     # ) +
     scale_color_manual(palette_3) +
-    scale_y_continuous(labels=lambda x: [KM_label(val) for val in x]) + 
+    scale_y_continuous(labels=lambda x: [scientific_float(val) for val in x]) + 
     scale_x_log10(breaks=exps) +
     theme_light() +
     facet_wrap("group", ncol=1, scales="free_y") +
-    labs(x='subsampling size (logarithmic)', y='Number of computed distances', fill="Dataset", color="Dataset")
+    labs(x='h (logscale)', y='Number of computed distances', fill="Index", color="Index")
     
 )
 
-save_as_pdf_pages([plot + theme(figure_size=FIG_SIZE)], "./figures/nb_computed_distances_vs_type_x_subsample.pdf")
+save_as_pdf_pages([plot + theme(figure_size=FIG_SIZE)], "./figures/used/nb_computed_distances_vs_type_x_subsample.pdf")

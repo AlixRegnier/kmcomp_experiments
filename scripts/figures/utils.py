@@ -2,11 +2,12 @@ from typing import Dict, List
 from math import log10, floor
 import json
 
-#Constants
-RAW_ECOLI = 17991315712
-RAW_SENTERICA = 963993612544
-RAW_HUMANGUT = 29671305472
 
+import os
+EXP_DIR = os.environ['EXP_DIR']
+
+if not EXP_DIR:
+    raise Exception("EXP_DIR variable is not set, make sure vars.sh has been sourced.")
 
 def get_dict_from_json(filename : str) -> Dict[str,str]:
     with open(filename, "r") as f:
@@ -105,32 +106,50 @@ def scientific_int(x : int) -> str:
 
     return f"{int(x // 10 ** exp)}e{exp}"
 
-def KMG_pow2(x : float) -> str:
+def KMG_pow2(x : float, unit : bool = True) -> str:
     x = round(x)
     r = f"{int(x)}"
 
     if x < 1024:
         r = str(int(x))
-    
+
     if x >= 2**10 and x < 2**20:
-        r = f"{int(x//2**10)} KB"
-    
+        if unit:
+            r = f"{int(x//2**10)} KiB"
+        else:
+            r = f"{int(x//2**10)}"
+
     if x >= 2**20 and x < 2**30:
-        r = f"{int(x//2**20)} MB"
-    
+        if unit:
+            r = f"{int(x//2**20)} MiB"
+        else:
+            r = f"{int(x//2**20)}"
+
     if x >= 2**30:
-        r = f"{int(x//2**30)} GB"
+        if unit:
+            r = f"{int(x//2**30)} GiB"
+        else:
+            r = f"{int(x//2**30)}"
 
     return r
 
-def MEGA_label(x : int) -> str:
-    return f"{int(x // 1024 ** 2)} MB"
+def MEGA_label(x : int, unit : bool = True) -> str:
+    if unit:
+        return f"{int(x // 1024 ** 2)} MiB"
+    else:
+        return f"{int(x // 1024 ** 2)}"
 
-def GIGA_label(x : int) -> str:
-    return f"{int(x // 1024 ** 3)} GB"
+def GIGA_label(x : int, unit : bool = True) -> str:
+    if unit:
+        return f"{int(x // 1024 ** 3)} GiB"
+    else:
+        return f"{int(x // 1024 ** 3)}"
 
-def TERA_label(x : int) -> str:
-    return f"{int(x // 1024 ** 4)} TB"
+def TERA_label(x : int, unit : bool = True) -> str:
+    if unit:
+        return f"{int(x // 1024 ** 4)} TiB"
+    else:
+        return f"{int(x // 1024 ** 4)}"
 
 def time_label(seconds : float) -> str:
     if seconds < 10.0:
@@ -161,7 +180,7 @@ def time_label(seconds : float) -> str:
     return r
 
 def decimals(x : float, d : int, suffix=None) -> str:
-    if suffix.strip() == "" or suffix is None:
+    if suffix is None or suffix.strip() == "":
         return f"{round(x, d)}"
     return f"{round(x, d)} {suffix}"
 
@@ -170,3 +189,7 @@ palette_3 = ["#A8DADC", "#6D6875", "#B5838D"]
 palette_3_2 = [color for color in palette_3 for _ in range(2)]
 palette_logan = ["#482677", "#2D708E", "#29AF7F" ]
 FIG_SIZE = (8,6)
+
+RAW_ECOLI = get_dict_from_json(f"{EXP_DIR}/tmp_dir/picompression/size_ecoli_32kb.json")["raw"]
+RAW_HUMANGUT = get_dict_from_json(f"{EXP_DIR}/tmp_dir/picompression/size_humangut_32kb.json")["raw"]
+RAW_SENTERICA = get_dict_from_json(f"{EXP_DIR}/tmp_dir/picompression/size_senterica_32kb.json")["raw"]
