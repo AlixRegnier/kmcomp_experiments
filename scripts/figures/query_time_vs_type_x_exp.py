@@ -1,27 +1,28 @@
 from utils import *
 from plotnine import *
 import pandas as pd
-from statistics import stdev
 
-BLOCKSIZE = [64]
+BLOCKSIZE = [65536]
+STR_BLOCKSIZE = ["64kB"]
 
 value_name = "time(s)"
 
-indexes = ["ecoli", "humangut", "senterica"]
+types = ["ECOLI", "SENTERICA", "HUMANGUT"]
 
 ddf = { "blocksize": [], "querysize": [], "shape": [], "type": [], "value": [], "curve": [] }
 
+DICT_BSIZE = dict(zip(BLOCKSIZE, STR_BLOCKSIZE))
 
-for index in indexes:
+for type in types:
     for bsize in BLOCKSIZE:
         for qsize in [150, 150000]:
             s_uncompressed = []
             s = []
-            for x in range(20):
-                d_uncompressed = get_dict_from_json(f"{EXP_DIR}/usage/query_kmindex/{index}_query2_f{qsize}_32_{x}_uncompressed.json")
+            for x in range(1,5):
+                d_uncompressed = get_dict_from_json(f"./usage/query/{type}_query2_f{qsize}_{DICT_BSIZE[bsize]}_{x}_uncompressed.txt")
                 s_uncompressed.append(d_uncompressed[value_name])
-
-                d = get_dict_from_json(f"{EXP_DIR}/usage/query_kmindex/{index}_query2_f{qsize}_{bsize}_{x}.json")
+                
+                d = get_dict_from_json(f"./usage/query/{type}_query2_f{qsize}_{DICT_BSIZE[bsize]}_{x}.txt")
                 s.append(d[value_name])
 
 
@@ -29,20 +30,19 @@ for index in indexes:
             ddf["blocksize"].append(bsize)
             ddf["querysize"].append(qsize)
             ddf["shape"].append("π-compressed")
-            ddf["type"].append(index.upper())
+            ddf["type"].append(type)
             ddf["value"].append(sum(s)/len(s))
-            ddf["curve"].append(f"{index}_{qsize}")
+            ddf["curve"].append(f"{type}_{qsize}")
 
             #Not compressed
             ddf["blocksize"].append(bsize)
             ddf["querysize"].append(qsize)
             ddf["shape"].append("not compressed")
-            ddf["type"].append(index.upper())
+            ddf["type"].append(type)
             ddf["value"].append(sum(s_uncompressed)/len(s_uncompressed))
-            ddf["curve"].append(f"{index}_{qsize}_uncompressed")
+            ddf["curve"].append(f"{type}_{qsize}_uncompressed")
 
-            print(index.upper(), qsize, "uncompressed", "mean:", sum(s_uncompressed)/len(s_uncompressed)) #, "stdev:", stdev(s_uncompressed))
-            print(index.upper(), qsize, "picompressed", "mean:", sum(s)/len(s)) #, "stdev:", stdev(s))
+            
 
 
 # Sample data
@@ -73,7 +73,7 @@ plot = (
     scale_fill_manual(values=['#cccccc', '#676767'], name="Compression") +
     theme_light() + 
     facet_wrap("type", ncol=3, scales="free_y") +
-    labs(x='Query size', y='Query time (s)', fill="Index", color="Index", shape="Compression")
+    labs(x='Query size', y='Query time (s)', fill="Dataset", color="Dataset", shape="Compression")
 )
 
 #plot.show()

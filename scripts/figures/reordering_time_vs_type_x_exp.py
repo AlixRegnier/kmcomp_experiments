@@ -1,31 +1,29 @@
 from utils import *
 from plotnine import *
 import pandas as pd
-from statistics import stdev
 
-exps = ["exp_bitpacking", "v0.2"]
+exps = ["bitpacking", "no_dm_vptree"]
 exps_pretty = dict(zip(exps, ["Bitpacking", "Double\nbit matrix\ntransposition"]))
-indexes = ["ecoli", "senterica", "humangut"]
+types = ["ECOLI", "SENTERICA", "HUMANGUT"]
 value_name = "3_time_reorder(s)"
 
 ddf = {"exps": [], "exps_pretty": [], "types": [], value_name: [] }
 
-relative_stdevs = []
-for exp in exps:
-    for index in indexes:
-        s = []
-        for x in range(10):
-            d = get_dict_from_json(f"{EXP_DIR}/metrics/reorder/metrics_{index}_{exp}_{x}.json")
-            s.append(d[value_name])
 
+for exp in exps:
+    for type in types:
+        s = []
+        for x in [0,1,2,3,4,5,6,"ref"]:
+            d = get_dict_from_json(f"./metrics/reorder/metrics_{type}_{exp}_{x}.json")
+            s.append(d[value_name])
+    
+        
         ddf["exps"].append(exp)
         ddf["exps_pretty"].append(exps_pretty[exp])
-        ddf["types"].append(index.upper())
+        ddf["types"].append(type)
         ddf[value_name].append(sum(s)/len(s))
-        relative_stdevs.append(stdev(s)/(sum(s)/len(s))*100)
-        print(sum(s)/len(s))
 
-print("Mean relative stdev:", sum(relative_stdevs)/len(relative_stdevs) , "%")
+        
 
 # Sample data
 df = pd.DataFrame({
@@ -52,7 +50,7 @@ plot = (
     theme_light() +
     #theme(axis_text_x=element_text(rotation=23, hjust=1)) + 
     facet_wrap("group", ncol=3, scales="free_y") +
-    labs(x='Column reordering method', y='Reordering time (s)', fill="Index", color="Index")
+    labs(x='Column reordering method', y='Time (s)', fill="Dataset", color="Dataset")
 )
 
 save_as_pdf_pages([plot + theme(figure_size=FIG_SIZE)], "./figures/reorder_time_vs_type_x_exp.pdf")

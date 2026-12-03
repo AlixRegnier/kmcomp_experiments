@@ -2,30 +2,28 @@ from utils import *
 from plotnine import *
 import pandas as pd
 
-indexes = ["ecoli", "senterica", "humangut"]
+exps = [100, 200, 500, 1000, 10000, 20000, 50000, 100000]
+types = ["ECOLI", "SENTERICA", "HUMANGUT"]
 
-exps = []
-category = []
-group = []
-value = []
+ECOLI_d = get_dict_from_delimited_file("./metrics/subsample/ECOLI_size.txt")
+ECOLI = [int(ECOLI_d[str(exp)]) for exp in exps]
 
-for index in indexes:
-    d = get_dict_from_json(f"{EXP_DIR}/metrics/subsample/{index}_size.json")
 
-    for exp in d.keys() - {"100"}:
-        category.append(int(exp))
-        group.append(index.upper())
-        value.append(d[exp])
+HUMANGUT_d = get_dict_from_delimited_file("./metrics/subsample/HUMANGUT_size.txt")
+HUMANGUT = [int(HUMANGUT_d[str(exp)]) for exp in exps]
 
-    exps = list(map(int, sorted(d.keys())))
+SENTERICA_d = get_dict_from_delimited_file("./metrics/subsample/SENTERICA_size.txt")
+SENTERICA = [int(SENTERICA_d[str(exp)]) for exp in exps]
 
 
 # Sample data
 df = pd.DataFrame({
-    "category": category,
-    "group":    group,
-    "value":    value
+    "category": exps*len(types),
+    "group":    ["ECOLI"]*len(exps) + ["HUMANGUT"]*len(exps) + ["SENTERICA"]*len(exps),
+    "value":    ECOLI + HUMANGUT + SENTERICA
 })
+
+df['value_label'] = df['value'].apply(MEGA_label)
 
 plot = (
     ggplot(df, aes(x='category', y='value', color='group')) +
@@ -34,10 +32,10 @@ plot = (
     scale_color_manual(palette_3) +
     theme_light() +
     scale_x_log10(breaks=exps) +
-    scale_y_continuous(labels=lambda x: [MEGA_label(val, unit=False) for val in x]) + 
+    scale_y_continuous(labels=lambda x: [MEGA_label(val) for val in x]) + 
     facet_wrap("group", ncol=1, scales="free_y") +
-    labs(x='h (logscale)', y='π-compressed size (MiB)', fill="Index", color="Index")
+    labs(x='Subsampling size (logarithmic)', y='Compressed size (MB)', fill="Dataset", color="Dataset")
 )
 
 #plot.show()
-save_as_pdf_pages([plot + theme(figure_size=FIG_SIZE)], "./figures/used/compressed_size_vs_type_x_subsample.pdf")
+save_as_pdf_pages([plot + theme(figure_size=FIG_SIZE)], "./figures/compressed_size_vs_type_x_subsample.pdf")

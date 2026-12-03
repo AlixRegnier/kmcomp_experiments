@@ -15,12 +15,10 @@ mkdir -p $LOG_DIR #Logs
 mkdir -p $USG_DIR #Usage
 mkdir -p $MTC_DIR #Metrics
 
-#rm -rf "${TMP_DIR}/*"
-
 date
 echo ":: Starting"
 #Indexes
-for index in ECOLI SENTERICA HUMANGUT; do
+for index in ecoli senterica humangut; do
 	RUN_DIR="${index}_RUNDIR"
 	RUN_DIR="${!RUN_DIR}"
 	echo "Run dir: ${RUN_DIR}"
@@ -51,7 +49,7 @@ for index in ECOLI SENTERICA HUMANGUT; do
 			#Repeat computation of pi for clearer computation estimation
 			for i in {0..4}; do
 				export MEASURED_LOGFILE="$LOG_DIR/${index}_s${s}_e${e}_ref_${i}.txt"
-			    export MEASURED_USAGEFILE="$USG_DIR/${index}_s${s}_e${e}_ref_${i}.json"
+			        export MEASURED_USAGEFILE="$USG_DIR/${index}_s${s}_e${e}_ref_${i}.json"
 				drop_caches
 				monitor_cmd $TOOL -i $INPUT -s $s -b 65536 -c $SAMPLES --header 49 -e $e -t $ORDER -j "$MTC_DIR/metrics_${index}_s${s}_e${e}_ref_${i}.json" -z $OUTPUT --config-path $CONFIG
 				rm $OUTPUT $OUTPUT.ef

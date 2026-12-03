@@ -2,10 +2,10 @@ from utils import *
 from plotnine import *
 import pandas as pd
 
-exps = ["no_dm_nn", "no_dm_naive_vptree", "no_dm_vptree"]
+exps = ["no_dm_nn", "no_dm_naive_vptree", "no_dm_vptree_fix_masking"]
 exps_pretty = dict(zip(exps, ["brute-force", "vp-tree", "masked vp-tree"]))
 
-types = ["ecoli", "senterica", "humangut"]
+types = ["ECOLI", "SENTERICA", "HUMANGUT"]
 value_name = "3_time_permutation(s)"
 
 ddf = {"exps": [], "exps_pretty": [], "types": [], value_name : [] }
@@ -15,12 +15,12 @@ for exp in exps:
     for type in types:
         s = []
         for x in range(10):
-            d = get_dict_from_json(f"{EXP_DIR}/metrics/permutation/metrics_{type}_{exp}_{x}.json")
+            d = get_dict_from_json(f"./metrics/permutation/metrics_{type}_{exp}_{x}.json")
             s.append(d[value_name])
 
         ddf["exps"].append(exp)
         ddf["exps_pretty"].append(exps_pretty[exp])
-        ddf["types"].append(type.upper())
+        ddf["types"].append(type)
         ddf[value_name].append(sum(s)/len(s))
 
 # Sample data
@@ -49,7 +49,7 @@ plot = (
     theme_light() +
     theme(axis_text_x=element_text(rotation=23, hjust=1)) + 
     facet_wrap("group", ncol=3, scales="free_y") +
-    labs(x='Experiment', y='π-computation time (s)', fill="Index", color="Index")
+    labs(x='Experiment', y='Time (s)', fill="Dataset", color="Dataset")
 )
 
 save_as_pdf_pages([plot + theme(figure_size=FIG_SIZE)], "./figures/permutation_time_vs_type_x_exp.pdf")

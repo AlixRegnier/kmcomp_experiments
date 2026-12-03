@@ -1,0 +1,7 @@
+#!/bin/bash
+
+mkdir -p ./rd_sparse
+
+find ./rd_columns -name "*.row_diff.annodbg" | $METAGRAPH transform_anno -v -p $CPUS \
+                                                --anno-type row_diff_sparse \
+                                                -i graph.dbg --mem-cap-gb $MAX_MEMORY -o ./rd_sparse/out

@@ -14,13 +14,10 @@ mkdir -p $LOG_DIR #Logs
 mkdir -p $USG_DIR #Usage
 mkdir -p $MTC_DIR #Metrics
 
-rm -rf "${TMP_DIR}/*"
-
 date
 echo ":: Starting"
 #Indexes
-
-for index in ECOLI SENTERICA HUMANGUT; do
+for index in ecoli senterica humangut; do
 	RUN_DIR="${index}_RUNDIR"
 	RUN_DIR="${!RUN_DIR}"
 

@@ -5,22 +5,22 @@ import pandas as pd
 exps = ["no_dm_nn", "no_dm_naive_vptree", "no_dm_vptree"]
 exps_pretty = dict(zip(exps, ["brute-force", "vp-tree", "masked vp-tree"]))
 
-types = ["ecoli", "senterica", "humangut"]
+types = ["ECOLI", "SENTERICA", "HUMANGUT"]
 value_name = "2a_computed_distances"
 
-ddf = {"exps": [], "exps_pretty": [], "types": [], value_name : [] }
+ddf = {"exps": [], "exps_pretty": [], "types": [] }
 
 
 for exp in exps:
     for type in types:
         s = []
         for x in range(10):
-            d = get_dict_from_json(f"{EXP_DIR}/metrics/permutation/metrics_{type}_{exp}_{x}.json")
+            d = get_dict_from_json(f"./metrics/permutation/metrics_{type}_{exp}_{x}.json")
             s.append(d[value_name])
 
         ddf["exps"].append(exp)
         ddf["exps_pretty"].append(exps_pretty[exp])
-        ddf["types"].append(type.upper())
+        ddf["types"].append(type)
         ddf[value_name].append(sum(s)/len(s))
 
 # Sample data
@@ -46,11 +46,12 @@ plot = (
         va='bottom'
     ) +
     scale_fill_manual(palette_3) +
-    scale_y_continuous(labels=lambda x: [scientific_float(val) for val in x]) +
+    scale_y_continuous(labels=lambda x: [KMB_label(val) for val in x]) +
     theme_light() +
     theme(axis_text_x=element_text(rotation=23, hjust=1)) + 
     facet_wrap("group", ncol=3, scales="free_y") +
-    labs(x='Experiment', y='Number of computed distances', fill="Index", color="Index")
+    labs(x='Experiment', y='Number of computed distances', fill="Dataset", color="Dataset")
+    
 )
 
 save_as_pdf_pages([plot + theme(figure_size=FIG_SIZE)], "./figures/nb_computed_distances_vs_type_x_exp.pdf")
