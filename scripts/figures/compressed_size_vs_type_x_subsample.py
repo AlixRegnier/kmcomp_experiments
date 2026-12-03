@@ -2,7 +2,7 @@ from utils import *
 from plotnine import *
 import pandas as pd
 
-indexes = ["ECOLI", "SENTERICA", "HUMANGUT"]
+indexes = ["ecoli", "senterica", "humangut"]
 
 exps = []
 category = []
@@ -12,9 +12,9 @@ value = []
 for index in indexes:
     d = get_dict_from_json(f"{EXP_DIR}/metrics/subsample/{index}_size.json")
 
-    for exp in d:
+    for exp in d.keys() - {"100"}:
         category.append(int(exp))
-        group.append(index)
+        group.append(index.upper())
         value.append(d[exp])
 
     exps = list(map(int, sorted(d.keys())))
@@ -27,8 +27,6 @@ df = pd.DataFrame({
     "value":    value
 })
 
-df['value_label'] = df['value'].apply(MEGA_label)
-
 plot = (
     ggplot(df, aes(x='category', y='value', color='group')) +
     geom_line(size=2) +
@@ -36,10 +34,10 @@ plot = (
     scale_color_manual(palette_3) +
     theme_light() +
     scale_x_log10(breaks=exps) +
-    scale_y_continuous(labels=lambda x: [MEGA_label(val) for val in x]) + 
+    scale_y_continuous(labels=lambda x: [MEGA_label(val, unit=False) for val in x]) + 
     facet_wrap("group", ncol=1, scales="free_y") +
-    labs(x='Subsampling size (logarithmic)', y='Compressed size (MB)', fill="Dataset", color="Dataset")
+    labs(x='h (logscale)', y='π-compressed size (MiB)', fill="Index", color="Index")
 )
 
 #plot.show()
-save_as_pdf_pages([plot + theme(figure_size=FIG_SIZE)], "./figures/compressed_size_vs_type_x_subsample.pdf")
+save_as_pdf_pages([plot + theme(figure_size=FIG_SIZE)], "./figures/used/compressed_size_vs_type_x_subsample.pdf")

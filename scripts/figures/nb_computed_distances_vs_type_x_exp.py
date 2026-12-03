@@ -5,7 +5,7 @@ import pandas as pd
 exps = ["no_dm_nn", "no_dm_naive_vptree", "no_dm_vptree"]
 exps_pretty = dict(zip(exps, ["brute-force", "vp-tree", "masked vp-tree"]))
 
-types = ["ECOLI", "SENTERICA", "HUMANGUT"]
+types = ["ecoli", "senterica", "humangut"]
 value_name = "2a_computed_distances"
 
 ddf = {"exps": [], "exps_pretty": [], "types": [], value_name : [] }
@@ -20,7 +20,7 @@ for exp in exps:
 
         ddf["exps"].append(exp)
         ddf["exps_pretty"].append(exps_pretty[exp])
-        ddf["types"].append(type)
+        ddf["types"].append(type.upper())
         ddf[value_name].append(sum(s)/len(s))
 
 # Sample data
@@ -46,11 +46,11 @@ plot = (
         va='bottom'
     ) +
     scale_fill_manual(palette_3) +
-    scale_y_continuous(labels=lambda x: [KMB_label(val) for val in x]) +
+    scale_y_continuous(labels=lambda x: [scientific_float(val) for val in x]) +
     theme_light() +
     theme(axis_text_x=element_text(rotation=23, hjust=1)) + 
     facet_wrap("group", ncol=3, scales="free_y") +
-    labs(x='Experiment', y='Number of computed distances', fill="Dataset", color="Dataset")
+    labs(x='Experiment', y='Number of computed distances', fill="Index", color="Index")
 )
 
 save_as_pdf_pages([plot + theme(figure_size=FIG_SIZE)], "./figures/nb_computed_distances_vs_type_x_exp.pdf")

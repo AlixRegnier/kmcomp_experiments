@@ -1,15 +1,16 @@
 from utils import *
 from plotnine import *
 import pandas as pd
+from statistics import stdev
 
 exps = ["exp_bitpacking", "v0.2"]
 exps_pretty = dict(zip(exps, ["Bitpacking", "Double\nbit matrix\ntransposition"]))
-indexes = ["ECOLI", "SENTERICA", "HUMANGUT"]
+indexes = ["ecoli", "senterica", "humangut"]
 value_name = "3_time_reorder(s)"
 
 ddf = {"exps": [], "exps_pretty": [], "types": [], value_name: [] }
 
-
+relative_stdevs = []
 for exp in exps:
     for index in indexes:
         s = []
@@ -19,8 +20,12 @@ for exp in exps:
 
         ddf["exps"].append(exp)
         ddf["exps_pretty"].append(exps_pretty[exp])
-        ddf["types"].append(index)
+        ddf["types"].append(index.upper())
         ddf[value_name].append(sum(s)/len(s))
+        relative_stdevs.append(stdev(s)/(sum(s)/len(s))*100)
+        print(sum(s)/len(s))
+
+print("Mean relative stdev:", sum(relative_stdevs)/len(relative_stdevs) , "%")
 
 # Sample data
 df = pd.DataFrame({
@@ -47,7 +52,7 @@ plot = (
     theme_light() +
     #theme(axis_text_x=element_text(rotation=23, hjust=1)) + 
     facet_wrap("group", ncol=3, scales="free_y") +
-    labs(x='Column reordering method', y='Time (s)', fill="Dataset", color="Dataset")
+    labs(x='Column reordering method', y='Reordering time (s)', fill="Index", color="Index")
 )
 
 save_as_pdf_pages([plot + theme(figure_size=FIG_SIZE)], "./figures/reorder_time_vs_type_x_exp.pdf")

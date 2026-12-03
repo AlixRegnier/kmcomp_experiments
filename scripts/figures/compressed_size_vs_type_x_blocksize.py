@@ -4,7 +4,7 @@ import pandas as pd
 
 blocksize = [32, 64, 128, 256, 512, 1024, 2048, 4096, 8192]
 
-indexes = ["ECOLI", "SENTERICA", "HUMANGUT"]
+indexes = ["ecoli", "senterica", "humangut"]
 exps = ["compression", "picompression"]
 values = []
 color = []
@@ -12,22 +12,23 @@ group = []
 shape = []
 category = []
 
-for exp in exps:
-    for index in indexes:
-        for size in blocksize:
-            d = get_dict_from_json(f"{EXP_DIR}/usage/picompression/usage_{exp}_{index}_{size}kb.json")
+for index in indexes:
+    for size in blocksize:
+        d = get_dict_from_json(f"{EXP_DIR}/tmp_dir/picompression/size_{index}_{size}kb.json")
 
-            category.append(size)
-            color.append(index)
-            group.append(index + "_NO_REORDER")
-            shape.append("compressed")
-            values.append(d["compressed"])
+        category.append(size)
+        color.append(index.upper())
+        group.append(index.upper() + "_NO_REORDER")
+        shape.append("compressed")
+        values.append(d["compressed"])
+        print(index, size, "compressed", d["compressed"]/2**30)
 
-            category.append(size)
-            color.append(index)
-            group.append(index)
-            shape.append("π-compressed")
-            values.append(d["picompressed"])
+        category.append(size)
+        color.append(index.upper())
+        group.append(index.upper())
+        shape.append("π-compressed")
+        values.append(d["picompressed"])
+        print(index.upper(), size, "picompressed", d["picompressed"]/2**30)
 
 # Sample data
 df = pd.DataFrame({
@@ -47,8 +48,8 @@ plot = (
     theme_light() +
     scale_x_log10(breaks=blocksize, labels=lambda x: [KMG_pow2(val) for val in x]) +
     scale_y_continuous(labels=lambda x: [MEGA_label(val) for val in x]) + 
-    facet_wrap("~facet", ncol=1, scales="free_y") +
-    labs(x='Block size (logarithmic)', y='Compressed size (MB)', fill="Dataset", color="Dataset", shape="Compression")
+    facet_wrap("color+shape", ncol=1, scales="free_y") +
+    labs(x='Block size (logscale)', y='Compressed size (MiB)', fill="Index", color="Index", shape="Compression")
 )
 
 #plot.show()

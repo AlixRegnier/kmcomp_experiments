@@ -9,7 +9,7 @@ no_comp = 1023.77
 comp = 514.23
 picomp = 455.30
 
-        
+
 # Sample data
 df = pd.DataFrame({
     "category": exps,
@@ -33,7 +33,7 @@ plot = (
     scale_fill_manual(palette_logan) +
     theme_light() +
     scale_y_continuous(labels=lambda x: [f"{int(val)} TB" for val in x]) + 
-    labs(x='Experiment', y='Logan size (TB)', fill="Experiment", color="Experiment")
+    labs(x='Experiment', y='Logan size (TiB)', fill="Experiment", color="Experiment")
 )
 
 #plot.show()

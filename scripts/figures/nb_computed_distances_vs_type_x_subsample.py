@@ -3,7 +3,7 @@ from plotnine import *
 import pandas as pd
 
 exps = [100, 1000, 10000, 20000, 50000, 100000]
-indexes = ["ECOLI", "SENTERICA", "HUMANGUT"]
+indexes = ["ecoli", "senterica", "humangut"]
 value_name = "2a_computed_distances"
 
 ddf = {"exps": [], "types": [], value_name : [] }
@@ -17,7 +17,7 @@ for exp in exps:
             s.append(d[value_name])
 
         ddf["exps"].append(exp)
-        ddf["types"].append(index)
+        ddf["types"].append(index.upper())
         ddf[value_name].append(sum(s)/len(s))
 
 # Sample data
@@ -49,8 +49,8 @@ plot = (
     scale_x_log10(breaks=exps) +
     theme_light() +
     facet_wrap("group", ncol=1, scales="free_y") +
-    labs(x='subsampling size (logarithmic)', y='Number of computed distances', fill="Dataset", color="Dataset")
+    labs(x='h (logscale)', y='Number of computed distances', fill="Index", color="Index")
     
 )
 
-save_as_pdf_pages([plot + theme(figure_size=FIG_SIZE)], "./figures/nb_computed_distances_vs_type_x_subsample.pdf")
+save_as_pdf_pages([plot + theme(figure_size=FIG_SIZE)], "./figures/used/nb_computed_distances_vs_type_x_subsample.pdf")

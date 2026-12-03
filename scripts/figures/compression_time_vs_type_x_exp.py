@@ -5,7 +5,7 @@ import pandas as pd
 blocksize = [32, 64, 128, 256, 512, 1024, 2048, 4096, 8192]
 exps = ["compression", "picompression"]
 exps_pretty = dict(zip(exps, ["compressed", "π-compressed"]))
-indexes = ["ECOLI", "SENTERICA", "HUMANGUT"]
+indexes = ["ecoli", "senterica", "humangut"]
 
 category = []
 group = []
@@ -20,7 +20,7 @@ for exp in exps:
             value.append(d["time(s)"])
             shape.append(exps_pretty[exp])
             category.append(size)
-            group.append(index)
+            group.append(index.upper())
         i += 1
 
 # Sample data
@@ -43,7 +43,7 @@ plot = (
     scale_x_log10(breaks=blocksize, labels=lambda x: [KMG_pow2(val*1024) for val in x]) +
     scale_y_continuous(labels=lambda x: [time_label(val) for val in x]) + 
     facet_wrap("group", ncol=1, scales="free_y") +
-    labs(x='Block size (logarithmic)', y='Time (s)', fill="Dataset", color="Dataset", shape="Compression")
+    labs(x='Block size (logscale)', y='Compression time (s)', fill="Index", color="Index", shape="Compression")
 )
 
 #plot.show()

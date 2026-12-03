@@ -4,7 +4,7 @@ import pandas as pd
 
 exps = ["exp_bitpacking", "v0.2"]
 exps_pretty = dict(zip(exps, ["Bitpacking", "Double\nbit matrix\ntransposition"]))
-indexes = ["ECOLI", "SENTERICA", "HUMANGUT"]
+indexes = ["ecoli", "senterica", "humangut"]
 value_name = "3_time_reorder(s)"
 
 size = dict(zip(indexes, [RAW_ECOLI//256, RAW_SENTERICA//256, RAW_HUMANGUT//256]))
@@ -21,10 +21,8 @@ for exp in exps:
 
         ddf["exps"].append(exp)
         ddf["exps_pretty"].append(exps_pretty[exp])
-        ddf["types"].append(index)
+        ddf["types"].append(index.upper())
         ddf[value_name].append(size[index] / (sum(s)/len(s))) # size / time -> throughput
-
-        
 
 # Sample data
 df = pd.DataFrame({
@@ -51,7 +49,7 @@ plot = (
     theme_light() +
     scale_y_continuous(labels=lambda x: [MEGA_label(val)+"/s" for val in x]) +
     facet_wrap("group", ncol=3) +
-    labs(x='Column reordering method', y='Throughput (MB/s)', fill="Dataset", color="Dataset")
+    labs(x='Column reordering method', y='Reordering throughput', fill="Index", color="Index")
 )
 
 save_as_pdf_pages([plot + theme(figure_size=FIG_SIZE)], "./figures/reorder_throughput_vs_type_x_exp.pdf")

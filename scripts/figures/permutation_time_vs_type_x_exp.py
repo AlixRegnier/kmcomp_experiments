@@ -5,7 +5,7 @@ import pandas as pd
 exps = ["no_dm_nn", "no_dm_naive_vptree", "no_dm_vptree"]
 exps_pretty = dict(zip(exps, ["brute-force", "vp-tree", "masked vp-tree"]))
 
-types = ["ECOLI", "SENTERICA", "HUMANGUT"]
+types = ["ecoli", "senterica", "humangut"]
 value_name = "3_time_permutation(s)"
 
 ddf = {"exps": [], "exps_pretty": [], "types": [], value_name : [] }
@@ -20,7 +20,7 @@ for exp in exps:
 
         ddf["exps"].append(exp)
         ddf["exps_pretty"].append(exps_pretty[exp])
-        ddf["types"].append(type)
+        ddf["types"].append(type.upper())
         ddf[value_name].append(sum(s)/len(s))
 
 # Sample data
@@ -49,7 +49,7 @@ plot = (
     theme_light() +
     theme(axis_text_x=element_text(rotation=23, hjust=1)) + 
     facet_wrap("group", ncol=3, scales="free_y") +
-    labs(x='Experiment', y='Time (s)', fill="Dataset", color="Dataset")
+    labs(x='Experiment', y='π-computation time (s)', fill="Index", color="Index")
 )
 
 save_as_pdf_pages([plot + theme(figure_size=FIG_SIZE)], "./figures/permutation_time_vs_type_x_exp.pdf")
