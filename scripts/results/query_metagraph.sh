@@ -17,7 +17,6 @@ mkdir -p $MTC_DIR #Metrics
 
 date
 echo "Starting"
-echo "Creating random queries..."
 
 mkdir -p $EXP_DIR/query
 
