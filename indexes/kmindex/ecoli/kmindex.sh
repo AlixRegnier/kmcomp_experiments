@@ -3,8 +3,6 @@
 source ../../../vars.sh
 
 ulimit -n 500000
-MEASURED_USAGEFILE=./build_usage_bis.json
-MEASURED_LOGFILE=./build_bis.log
 
 FOF=../../fof/ecoli_kmindex.fof
 FALSE_POSITIVE=0.25 #Probability that a bit set to 1 is a false positive
@@ -15,6 +13,6 @@ HARD_MIN=1
 CPUS=32
 
 echo "Bloom filter size: $BF_SIZE"
-MEASURED_USAGEFILE="./kmindex_build_bis.json"
-MEASURED_LOGFILE="./kmindex_build_bis.log"
+MEASURED_USAGEFILE="./kmindex_build.json"
+MEASURED_LOGFILE="./kmindex_build.log"
 monitor_cmd $KMINDEX build -i index -f $FOF --km-path $KMTRICKS -d run -r index_ecoli -k 25 --hard-min $HARD_MIN --nb-partitions 256 --bloom-size $BF_SIZE -t $CPUS --cpr

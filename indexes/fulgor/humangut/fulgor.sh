@@ -1,5 +1,7 @@
 #!/bin/bash
 
+source ../../../vars.sh
+
 index=humangut
 record=usage_$index.txt
 

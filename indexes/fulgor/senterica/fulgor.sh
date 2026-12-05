@@ -1,5 +1,7 @@
 #!/bin/bash
 
+source ../../../vars.sh
+
 index=senterica
 record=usage_$index.txt
 
