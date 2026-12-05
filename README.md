@@ -55,3 +55,7 @@ Once **setup** is complete:
 
 1. Run ``gen_results.sh``
 1. Run ``gen_figures.sh``
+
+## Already computed results
+
+A tarball can be downloaded at: https://zenodo.org/records/24877842
