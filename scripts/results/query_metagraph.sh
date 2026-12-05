@@ -21,9 +21,8 @@ echo "Starting"
 mkdir -p $EXP_DIR/query
 
 #Indexes
-for index in ecoli humangut; do
-
-	INDEX_DIR="$EXP_DIR/indexes/metagraph/$index"
+for index in ecoli humangut; do #Senterica couldn't be indexed by Metagraph
+	INDEX_DIR="$INDEXES_DIR/metagraph/$index"
 	ANNOTATION_FILE="$INDEX_DIR/annotation_relaxed.row_diff_brwt.annodbg"
 
 	echo "Run dir: ${INDEX_DIR}"
@@ -34,7 +33,7 @@ for index in ecoli humangut; do
 		echo "Repeating (x20)"
 		for i in {0..19}; do
 			#Random query
-			QUERY=$EXP_DIR/query/f${n}nt_$i.fasta
+			QUERY=$EXP_DIR/query/$index/f${n}nt_$i.fasta
 
 			OUTPUT=$TMP_DIR/${index}_query_result_${n}_${i}_random_uncompressed.tsv
 			export MEASURED_LOGFILE="$LOG_DIR/${index}_query_f${n}_${i}_random_uncompressed.txt"

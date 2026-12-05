@@ -23,8 +23,7 @@ mkdir -p $EXP_DIR/query
 
 #Indexes
 for index in ecoli senterica humangut; do
-
-	INDEX_DIR="$EXP_DIR/indexes/fulgor/$index"
+	INDEX_DIR="$INDEXES_DIR/fulgor/$index"
 	echo "Run dir: ${INDEX_DIR}"
 
 	TOOL="$FULGOR"
@@ -32,21 +31,6 @@ for index in ecoli senterica humangut; do
 		echo "Query size=${n}"
 		echo "Repeating (x20)"
 		for i in {0..19}; do
-			#Random query
-			QUERY=$EXP_DIR/query/f${n}nt_$i.fasta
-
-			OUTPUT=$TMP_DIR/${index}_query_result_${n}_${i}_random_uncompressed.txt
-			export MEASURED_LOGFILE="$LOG_DIR/${index}_query_f${n}_${i}_random_uncompressed.txt"
-			export MEASURED_USAGEFILE="$USG_DIR/${index}_query_f${n}_${i}_random_uncompressed.json"
-			drop_caches
-			monitor_cmd $TOOL kmer-matches -i "$INDEX_DIR/index.fur" -t $CPUS -q $QUERY -o $OUTPUT
-
-			OUTPUT=$TMP_DIR/${index}_query_result_${n}_${i}_random_md.txt
-			export MEASURED_LOGFILE="$LOG_DIR/${index}_query_f${n}_${i}_random_md.txt"
-			export MEASURED_USAGEFILE="$USG_DIR/${index}_query_f${n}_${i}_random_md.json"
-			drop_caches
-			monitor_cmd $TOOL kmer-matches -i "$INDEX_DIR/index.mdfur" -t $CPUS -q $QUERY -o $OUTPUT
-
 			#Randomly sampled query from dataset
 			QUERY=$EXP_DIR/query/${index}/f${n}nt_$i.fasta
 

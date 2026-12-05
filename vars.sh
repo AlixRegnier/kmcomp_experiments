@@ -2,9 +2,9 @@
 
 export KMCOMP_GIT=https://github.com/AlixRegnier/kmcomp.git
 
+#Variable, use needs to give
 export KMINDEX=/path/to/kmindex/binary
 export KMTRICKS=/path/to/kmtricks/binary
-
 export FULGOR=/path/to/fulgor/binary
 export METAGRAPH=/path/to/metagraph/binary
 
@@ -23,7 +23,7 @@ mkdir -p $INDEXES_DIR/fulgor
 mkdir -p $INDEXES_DIR/metagraph
 
 #Path given to apptainer to mount them (enable access to these paths)
-export APPTAINER_BIND_DIRS=$(dirname $KMINDEX),$SCRIPT_DIR,$INDEXES_DIR
+#export APPTAINER_BIND_DIRS=$(dirname $KMINDEX),$SCRIPT_DIR,$INDEXES_DIR
 
 export EXP_DIR=.
 export QRY_DIR=./query

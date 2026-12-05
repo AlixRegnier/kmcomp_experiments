@@ -1,6 +1,6 @@
 #!/bin/bash
 
-source vars.sh
+source ./vars.sh
 
 EXP_NAME="picompression"
 TMP_DIR=$EXP_DIR/tmp_dir/$EXP_NAME
@@ -18,11 +18,8 @@ date
 echo ":: Starting"
 #Indexes
 for index in ecoli senterica humangut; do
-	RUN_DIR="${index}_RUNDIR"
-	RUN_DIR="${!RUN_DIR}"
-
-	INDEX_DIR="${index}_INDEX"
-	INDEX_DIR="${!INDEX_DIR}"
+	RUN_DIR="$INDEXES_DIR/kmindex/$index/run"
+	INDEX_DIR="$INDEXES_DIR/kmindex/$index/index"
 
 	remove_compression_files "$RUN_DIR"
 	measure_size_raw "$RUN_DIR/matrices"

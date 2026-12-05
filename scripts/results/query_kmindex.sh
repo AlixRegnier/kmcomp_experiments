@@ -19,11 +19,8 @@ echo "Starting"
 
 #Indexes
 for index in ecoli senterica humangut; do
-	RUN_DIR="${index}_RUNDIR"
-	RUN_DIR="${!RUN_DIR}"
-
-	INDEX_DIR="${RUN_DIR}_index"
-
+	RUN_DIR="$INDEXES_DIR/kmindex/$index/run"
+	INDEX_DIR="$INDEXES_DIR/kmindex/$index/index"
 	echo "Run dir: ${RUN_DIR}"
 
 	TOOL=$KMINDEX
@@ -39,7 +36,7 @@ for index in ecoli senterica humangut; do
 			for i in {0..19}; do
 				OUTPUT=$TMP_DIR/${index}_query_result_${n}_${size}_${i}
 				OUTPUT2=$TMP_DIR/${index}_query2_result_${n}_${size}_${i}
-				QUERY=$EXP_DIR/query/$lowercase_index/f${n}nt_$i.fasta
+				QUERY=$EXP_DIR/query/$index/f${n}nt_$i.fasta
 
 				#Avoid repeating queries on uncompressed index
 				if [ $size -eq 32 ]; then

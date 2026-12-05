@@ -19,8 +19,8 @@ date
 echo ":: Starting"
 #Indexes
 for index in ecoli senterica humangut; do
-	RUN_DIR="${index}_RUNDIR"
-	RUN_DIR="${!RUN_DIR}"
+	RUN_DIR="$INDEXES_DIR/kmindex/$index/run"
+	INDEX_DIR="$INDEXES_DIR/kmindex/$index/index"
 	echo "Run dir: ${RUN_DIR}"
 
 	echo "Ref matrix: $RUN_DIR/matrices/${index}_ref.cmbf"
