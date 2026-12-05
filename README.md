@@ -59,3 +59,7 @@ Once **setup** is complete:
 ## Already computed results
 
 A tarball can be downloaded at: https://zenodo.org/records/24877842
+
+## Publication
+
+https://doi.org/10.64898/2026.07.03.736306
